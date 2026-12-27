@@ -1,0 +1,66 @@
+{
+  "name": "magpie-linkai-daily",
+  "version": "0.1.0",
+  "description": "Magpie page plugin for LinkAI (token.cdn01.us): one-click login into /keys via the site's auth callback, saved credentials with automatic token refresh, and a daily automatic check-in with history. 为 LinkAI 中转站提供的 Magpie 插件：简化登录（一键打开已登录的 /keys 页面）、自动续期令牌、每天自动签到并记录历史。",
+  "type": "module",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "lib",
+    "page",
+    "web",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node index.mjs",
+    "test": "node --test"
+  },
+  "keywords": [
+    "magpie",
+    "magpie-page",
+    "magpie-plugin",
+    "linkai",
+    "checkin",
+    "daily",
+    "签到"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/soehi/magpie-linkai-daily.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "magpie": {
+    "name": "LinkAI Daily",
+    "summary": {
+      "en": "LinkAI (token.cdn01.us) login helper and daily check-in: save an account or token once, open the site already signed in at /keys through the site's auth callback, refresh tokens automatically, and check in every day at a set time (Asia/Shanghai) with history. Runs its own loopback-only local service.",
+      "zh": "LinkAI（token.cdn01.us）登录助手 + 每日自动签到：保存一次账号或令牌，一键打开已登录的 /keys 页面（走站点自身的 auth callback，不向浏览器扩展或第三方泄露），自动续期令牌，每天按设定时间（北京时间）自动签到并保留历史记录。由插件自带的本机服务供数与调度，仅监听 127.0.0.1。"
+    },
+    "page": {
+      "title": "LinkAI 每日签到",
+      "titles": {
+        "en": "LinkAI Daily",
+        "zh": "LinkAI 每日签到",
+        "zh-TW": "LinkAI 每日簽到",
+        "ja": "LinkAI デイリーチェックイン",
+        "de": "LinkAI Täglich"
+      },
+      "file": "page/index.html",
+      "icon": "page/icon.svg",
+      "service": {
+        "port": 3499,
+        "option": "port"
+      }
+    },
+    "permissions": [],
+    "options": {
+      "port": 3499,
+      "autoCheckin": true,
+      "checkinTime": "00:05",
+      "siteUrl": "https://token.cdn01.us"
+    }
+  }
+}

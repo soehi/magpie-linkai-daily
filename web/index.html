@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkAI 每日签到</title>
+<link rel="stylesheet" href="/style.css">
+<script>window.__KEY__ = "__LINKAI_KEY__";</script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"></span>
+      <div>
+        <h1>LinkAI 每日签到</h1>
+        <p class="sub">token.cdn01.us · 本机服务 127.0.0.1（仅回环）</p>
+      </div>
+    </div>
+    <div class="pill-row">
+      <span id="acc-pill" class="pill muted">未登录</span>
+      <span id="balance-pill" class="pill" hidden></span>
+      <span id="today-pill" class="pill" hidden></span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 1. 登录 -->
+  <section class="card" id="card-login">
+    <h2>登录 LinkAI</h2>
+    <p class="hint">保存账号后，这里的一键按钮会用站点自身的 <code>/auth/callback</code> 令牌入口把浏览器直接带进已登录的 <code>/keys</code> 页面；令牌过期会自动用 <code>refresh_token</code> 续期，续期失败会用记住的密码重登。</p>
+    <form id="form-login" autocomplete="on">
+      <div class="grid2">
+        <label>邮箱
+          <input id="email" name="email" type="email" required placeholder="[ACCOUNT]@qq.com" autocomplete="username">
+        </label>
+        <label>密码
+          <input id="password" name="password" type="password" required minlength="6" placeholder="[PASSWORD]" autocomplete="current-password">
+        </label>
+      </div>
+      <label class="check"><input id="remember" type="checkbox" checked> 记住密码（仅保存在本机状态文件，用于令牌失效后自动重登）</label>
+      <div class="row">
+        <button id="btn-login" class="primary" type="submit">登录并保存</button>
+        <button id="btn-open" class="accent" type="button" disabled>打开已登录的 /keys</button>
+      </div>
+      <p id="login-msg" class="msg" role="status"></p>
+    </form>
+    <details class="more">
+      <summary>或者直接粘贴令牌（access_token / refresh_token）</summary>
+      <form id="form-token">
+        <div class="grid2">
+          <label>access_token
+            <input id="token-access" type="password" placeholder="[PAYLOAD]" autocomplete="off" spellcheck="false">
+          </label>
+          <label>refresh_token（可选）
+            <input id="token-refresh" type="password" placeholder="[PAYLOAD]" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+        <div class="row">
+          <button id="btn-token" class="secondary" type="submit">校验并保存令牌</button>
+        </div>
+        <p id="token-msg" class="msg" role="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <!-- 2. 签到 -->
+  <section class="card" id="card-checkin">
+    <h2>每日签到 <span id="sched-state" class="tag">调度未就绪</span></h2>
+    <div class="stat-row">
+      <div class="stat"><span class="k">今日状态</span><span id="today-state" class="v">—</span></div>
+      <div class="stat"><span class="k">今日奖励</span><span id="today-reward" class="v">—</span></div>
+      <div class="stat"><span class="k">可用余额</span><span id="balance-val" class="v">—</span></div>
+      <div class="stat"><span class="k">上次签到</span><span id="last-checkin" class="v">—</span></div>
+    </div>
+    <div class="row">
+      <button id="btn-checkin" class="primary" type="button" disabled>立即签到</button>
+      <button id="btn-refresh" class="secondary" type="button" disabled>刷新余额 / 资料</button>
+      <button id="btn-copy" class="secondary" type="button" disabled>复制登录链接</button>
+      <button id="btn-logout" class="danger ghost" type="button" disabled>退出并清除本机账号</button>
+    </div>
+    <p id="checkin-msg" class="msg" role="status"></p>
+    <div class="sched-box">
+      <label class="check"><input id="auto" type="checkbox"> 每天自动签到</label>
+      <label>每日签到时间（北京时间 Asia/Shanghai）
+        <input id="time" type="time" step="60" value="00:05">
+      </label>
+      <label>站点地址
+        <input id="site" type="url" placeholder="https://token.cdn01.us">
+      </label>
+      <button id="btn-save" class="secondary" type="button">保存设置</button>
+      <p id="settings-msg" class="msg" role="status"></p>
+      <p class="hint">调度器每 30 秒检查一次：过了设定时间且今日未成功就签到；失败后按 30 分钟 → 2 小时 → 6 小时重试，每天最多 4 次。只有本机服务（magpie 打开或 <code>node index.mjs</code>）在运行时才会自动签到。</p>
+    </div>
+  </section>
+
+  <!-- 3. 历史 -->
+  <section class="card" id="card-history">
+    <h2>最近签到记录</h2>
+    <table>
+      <thead><tr><th>日期（北京）</th><th>时间</th><th>结果</th><th>奖励</th><th>说明</th></tr></thead>
+      <tbody id="history-body"><tr><td colspan="5" class="muted">暂无记录</td></tr></tbody>
+    </table>
+  </section>
+
+  <footer class="foot">
+    <span>magpie-linkai-daily <span id="ver">v0.1.0</span></span>
+    <span>·</span>
+    <span id="site-link-wrap"><a id="site-link" href="https://token.cdn01.us/keys" target="_blank" rel="noopener noreferrer">打开站点 /keys</a></span>
+  </footer>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
